@@ -522,8 +522,8 @@ document.getElementById('searchForm').addEventListener('submit', function(e){
   params.set('locale', 'ar');
 
   var url = destination
-    ? 'https://www.aviasales.com/ar?' + params.toString()
-    : 'https://www.aviasales.com/ar?marker=' + marker + '&locale=ar';
+    ? 'https://www.aviasales.com/?' + params.toString()
+    : 'https://www.aviasales.com/?marker=' + marker + '&locale=ar';
 
   window.open(url, '_blank');
 });
@@ -540,7 +540,7 @@ document.querySelectorAll('.deal').forEach(function(card){
       params.set('origin_iata', origin);
       params.set('destination_iata', destination);
     }
-    window.open('https://www.aviasales.com/ar?' + params.toString(), '_blank');
+    window.open('https://www.aviasales.com/?' + params.toString(), '_blank');
   });
 });
 </script>
