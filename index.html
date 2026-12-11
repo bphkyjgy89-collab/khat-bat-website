@@ -4,7 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>خط بط | Khat Bat — قارن، احجز، طِر</title>
-<meta name="description" content="خط بط: قارن أسعار الطيران من مئات شركات الطيران وكلاء السفر، واحجز رحلتك بأرخص سعر متاح.">
+<meta name="description" content="خط بط: قارن أسعار الطيران من مئات شركات الطيران ووكلاء السفر، واحجز رحلتك بأرخص سعر متاح.">
+<link rel="canonical" href="https://khatbat.com/">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="theme-color" content="#0F1B2A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="خط بط | Khat Bat">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://khatbat.com/">
+<meta property="og:title" content="خط بط | قارن أسعار الطيران واحجز بأرخص سعر">
+<meta property="og:description" content="قارن أسعار مئات شركات الطيران ووكلاء السفر بمكان واحد، واحجز رحلتك بأرخص سعر متاح.">
+<meta property="og:image" content="https://khatbat.com/icon.png">
+<meta property="og:image:alt" content="شعار خط بط">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="خط بط | قارن أسعار الطيران واحجز بأرخص سعر">
+<meta name="twitter:description" content="قارن أسعار مئات شركات الطيران ووكلاء السفر بمكان واحد، واحجز رحلتك بأرخص سعر متاح.">
+<meta name="twitter:image" content="https://khatbat.com/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -299,6 +315,65 @@
   footer .brand span{font-size:15px;}
   footer p{color:rgba(255,255,255,0.4);font-size:12.5px;margin:0;}
 
+  .brand img{width:34px;height:34px;border-radius:9px;}
+  .btn-store.soon{background:rgba(255,255,255,0.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,0.25);}
+
+  /* نوع الرحلة وعدد المسافرين */
+  .trip-opts{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .trip-type{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;}
+  .trip-type label{cursor:pointer;}
+  .trip-type input{position:absolute;opacity:0;pointer-events:none;}
+  .trip-type span{
+    display:block;padding:6px 14px;border-radius:999px;
+    font-size:13px;font-weight:700;color:var(--sub);
+  }
+  .trip-type input:checked + span{background:var(--navy);color:#fff;}
+  .trip-type input:focus-visible + span{outline:2px solid var(--orange);outline-offset:1px;}
+  .pax{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--sub);}
+  .pax select{
+    font-family:'Tajawal',sans-serif;font-weight:700;font-size:14px;color:var(--navy);
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 10px;
+  }
+  .field.is-off{opacity:0.45;}
+  .field.has-error{border-color:#E5484D;background:#FFF5F5;}
+  .field .err{display:none;color:#C62828;font-size:11.5px;font-weight:700;margin-top:4px;}
+  .field.has-error .err{display:block;}
+
+  /* اقتراحات المدن */
+  .ac-field{position:relative;}
+  .ac-list{
+    position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:30;
+    margin:0;padding:6px;list-style:none;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 18px 40px rgba(15,27,42,0.18);
+    max-height:260px;overflow-y:auto;text-align:right;
+  }
+  .ac-list[hidden]{display:none;}
+  .ac-list li{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 10px;border-radius:10px;cursor:pointer;
+  }
+  .ac-list li[aria-selected="true"], .ac-list li:hover{background:var(--paper);}
+  .ac-name{font-weight:700;color:var(--navy);font-size:14.5px;}
+  .ac-country{color:var(--sub);font-size:12px;margin-inline-start:6px;font-weight:500;}
+  .ac-code{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12.5px;color:var(--navy-2);}
+  .ac-empty{color:var(--sub);font-size:13px;padding:9px 10px;cursor:default !important;}
+
+  .deal-price small{display:block;font-family:'Tajawal',sans-serif;font-size:11px;color:var(--sub);font-weight:500;text-align:left;}
+  .deals-note{text-align:center;color:var(--sub);font-size:12.5px;margin:6px 0 0;}
+  .badge.soon{cursor:default;opacity:0.85;}
+
+  .disclosure{
+    color:rgba(255,255,255,0.45);font-size:12px;line-height:1.8;max-width:620px;margin:0;
+  }
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap;}
+  .foot-links a{color:rgba(255,255,255,0.7);font-size:13px;}
+  .foot-links a:hover{color:#fff;}
+  footer .wrap.foot-bottom{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);}
+
   @media (max-width:860px){
     .features{grid-template-columns:1fr;}
     .pass{grid-template-columns:1fr;}
@@ -306,8 +381,30 @@
     .pass-side{border-radius:0 0 var(--radius-lg) var(--radius-lg);}
     .nav-links{display:none;}
   }
+  /* الجوال: نخلي زر البحث يبان بأول شاشة */
   @media (max-width:520px){
-    .pass-fields{grid-template-columns:1fr;}
+    .wrap{padding:0 16px;}
+    .nav .wrap{height:60px;}
+    .btn-store{padding:8px 14px;font-size:12.5px;}
+    .hero{padding:26px 0 0;}
+    .eyebrow{display:none;}
+    .hero h1{font-size:28px;}
+    .hero p.lede{font-size:14.5px;margin-top:10px;line-height:1.7;}
+    .pass{margin-top:18px;}
+    .pass::before,.pass::after{display:none;}
+    .pass-main{padding:14px 14px 10px;}
+    .trip-opts{margin-bottom:10px;}
+    .pass-fields{grid-template-columns:1fr 1fr;gap:8px;}
+    .field{padding:8px 10px;}
+    .field label{font-size:11px;margin-bottom:3px;}
+    .field input{font-size:14px;}
+    .pass-side{padding:10px 14px 14px;gap:6px;}
+    .pass-side .stub-label,.pass-side .stub-code{display:none;}
+    .ac-list{min-width:calc(200% + 8px);}
+    #destinationList{inset-inline-start:auto;inset-inline-end:0;}
+    .ac-country{display:none;}
+    .search-btn{padding:13px 16px;}
+    .hero-note{margin-top:14px;}
   }
 </style>
 </head>
@@ -316,6 +413,7 @@
 <nav class="nav">
   <div class="wrap">
     <div class="brand">
+      <img src="/icon.png" alt="" width="34" height="34">
       <span>خط بط</span>
     </div>
     <div class="nav-links">
@@ -323,8 +421,8 @@
       <a href="#features">ليش خط بط</a>
       <a href="#deals">عروض اليوم</a>
     </div>
-    <a class="btn-store" href="#download">
-      <span>حمّل التطبيق</span>
+    <a class="btn-store soon" href="#download">
+      <span>التطبيق قريباً</span>
       <span>&#9992;</span>
     </a>
   </div>
@@ -344,23 +442,48 @@
     <h1>قارن أسعارك.<br>احجز <em>بأرخص سعر</em>. طِر.</h1>
     <p class="lede">خط بط يجمع لك أسعار مئات شركات الطيران ووكلاء السفر بمكان واحد، عشان توفر وقتك وفلوسك، وتحجز رحلتك التالية بثقة.</p>
 
-    <form class="pass" id="searchForm">
+    <form class="pass" id="searchForm" novalidate>
       <div class="pass-main">
+        <div class="trip-opts">
+          <div class="trip-type" role="radiogroup" aria-label="نوع الرحلة">
+            <label><input type="radio" name="tripType" value="round" checked><span>ذهاب وعودة</span></label>
+            <label><input type="radio" name="tripType" value="oneway"><span>ذهاب فقط</span></label>
+          </div>
+          <label class="pax">المسافرين
+            <select id="adults" aria-label="عدد المسافرين">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+            </select>
+          </label>
+        </div>
         <div class="pass-fields">
-          <div class="field">
-            <label>من (المطار / المدينة)</label>
-            <input type="text" id="origin" value="RUH" autocomplete="off">
+          <div class="field ac-field">
+            <label for="origin">من (المدينة / المطار)</label>
+            <input type="text" id="origin" value="الرياض (RUH)" data-code="RUH" autocomplete="off" spellcheck="false"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="originList">
+            <ul class="ac-list" id="originList" role="listbox" hidden></ul>
+            <span class="err">اختر المدينة من القائمة</span>
+          </div>
+          <div class="field ac-field">
+            <label for="destination">إلى (الوجهة)</label>
+            <input type="text" id="destination" placeholder="اكتب المدينة، مثل: دبي" autocomplete="off" spellcheck="false"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="destinationList">
+            <ul class="ac-list" id="destinationList" role="listbox" hidden></ul>
+            <span class="err">اختر الوجهة من القائمة</span>
           </div>
           <div class="field">
-            <label>إلى (الوجهة)</label>
-            <input type="text" id="destination" placeholder="مثال: DXB" autocomplete="off">
-          </div>
-          <div class="field">
-            <label>تاريخ الذهاب (اختياري)</label>
+            <label for="departDate">تاريخ الذهاب (اختياري)</label>
             <input type="date" id="departDate">
           </div>
-          <div class="field">
-            <label>تاريخ العودة (اختياري)</label>
+          <div class="field" id="returnField">
+            <label for="returnDate">تاريخ العودة (اختياري)</label>
             <input type="date" id="returnDate">
           </div>
         </div>
@@ -372,7 +495,7 @@
         <button type="submit" class="search-btn">ابحث عن أرخص الرحلات 🚀</button>
       </div>
     </form>
-    <p class="hero-note">بيوديك البحث لموقع شريكنا Aviasales لإتمام الحجز بأمان</p>
+    <p class="hero-note">بيوديك البحث لموقع شريكنا Aviasales لإتمام الحجز بأمان. قد نحصل على عمولة من الشريك عند الحجز، بدون أي تكلفة إضافية عليك.</p>
   </div>
 </header>
 <div class="scallop"></div>
@@ -437,8 +560,8 @@
         </div>
         <div class="deal-city">الرياض إلى دبي</div>
         <div class="deal-foot">
-          <span class="deal-airline">طيران أديال</span>
-          <span class="deal-price">340 ر.س</span>
+          <span class="deal-airline">طيران أديل</span>
+          <span class="deal-price"><small>يبدأ من</small>340 ر.س</span>
         </div>
       </div>
       <div class="deal" data-from="JED" data-to="CAI">
@@ -449,7 +572,7 @@
         <div class="deal-city">جدة إلى القاهرة</div>
         <div class="deal-foot">
           <span class="deal-airline">طيران ناس</span>
-          <span class="deal-price">520 ر.س</span>
+          <span class="deal-price"><small>يبدأ من</small>520 ر.س</span>
         </div>
       </div>
       <div class="deal" data-from="RUH" data-to="IST">
@@ -460,7 +583,7 @@
         <div class="deal-city">الرياض إلى إسطنبول</div>
         <div class="deal-foot">
           <span class="deal-airline">طيران الخطوط التركية</span>
-          <span class="deal-price">780 ر.س</span>
+          <span class="deal-price"><small>يبدأ من</small>780 ر.س</span>
         </div>
       </div>
       <div class="deal" data-from="DMM" data-to="CAI">
@@ -471,10 +594,11 @@
         <div class="deal-city">الدمام إلى القاهرة</div>
         <div class="deal-foot">
           <span class="deal-airline">مصر للطيران</span>
-          <span class="deal-price">610 ر.س</span>
+          <span class="deal-price"><small>يبدأ من</small>610 ر.س</span>
         </div>
       </div>
     </div>
+    <p class="deals-note">الأسعار تقريبية وتتغير حسب التاريخ والتوفر (آخر تحديث: أغسطس 2026)</p>
   </div>
 </section>
 
@@ -483,9 +607,9 @@
     <div class="cta">
       <div class="cta-inner">
         <h2>خذ خط بط وياك بجوالك</h2>
-        <p>كل مقارنات الأسعار وأرخص العروض بجيبك، أي وقت.</p>
+        <p>تطبيق خط بط للآيفون قريباً على App Store. لين ذاك الوقت، تقدر تبحث وتقارن من هنا.</p>
         <div class="cta-actions">
-          <a class="badge" href="#">📱 حمّل من App Store</a>
+          <span class="badge soon" aria-disabled="true">📱 قريباً على App Store</span>
           <a class="badge ghost" href="#search">🔍 جرب البحث من هنا</a>
         </div>
       </div>
@@ -498,18 +622,274 @@
     <div class="brand">
       <span>خط بط | Khat Bat</span>
     </div>
+    <nav class="foot-links" aria-label="روابط الموقع">
+      <a href="/privacy.html">سياسة الخصوصية</a>
+      <a href="/contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p class="disclosure">خط بط موقع مقارنة أسعار، وما نبيع التذاكر بنفسنا. الحجز والدفع يتمون عند شريكنا Aviasales عبر شبكة Travelpayouts، وقد نحصل على عمولة من الشريك عند الحجز بدون أي تكلفة إضافية عليك.</p>
     <p>© 2026 خط بط. جميع الحقوق محفوظة.</p>
   </div>
 </footer>
 
 <script>
+/* ===== مدن مقترحة: الاسم العربي، أسماء ثانية، الدولة، رمز المدينة/المطار ===== */
+var CITIES = [
+  ['الرياض','riyadh','السعودية','RUH'],
+  ['جدة','jeddah jidda جده','السعودية','JED'],
+  ['الدمام','dammam الخبر الظهران الشرقية khobar','السعودية','DMM'],
+  ['المدينة المنورة','madinah medina المدينه','السعودية','MED'],
+  ['القصيم','qassim gassim بريدة عنيزة المذنب الرس buraidah unaizah','السعودية','ELQ'],
+  ['أبها','abha خميس مشيط عسير','السعودية','AHB'],
+  ['الطائف','taif','السعودية','TIF'],
+  ['تبوك','tabuk','السعودية','TUU'],
+  ['حائل','hail','السعودية','HAS'],
+  ['جازان','jazan jizan جيزان','السعودية','GIZ'],
+  ['نجران','najran','السعودية','EAM'],
+  ['الأحساء','ahsa hofuf الهفوف الاحساء','السعودية','HOF'],
+  ['العلا','alula ula','السعودية','ULH'],
+  ['ينبع','yanbu','السعودية','YNB'],
+  ['الجوف','jouf al jawf سكاكا','السعودية','AJF'],
+  ['عرعر','arar','السعودية','RAE'],
+  ['الباحة','baha','السعودية','ABT'],
+  ['بيشة','bisha','السعودية','BHH'],
+  ['دبي','dubai','الإمارات','DXB'],
+  ['أبوظبي','abu dhabi ابو ظبي','الإمارات','AUH'],
+  ['الشارقة','sharjah','الإمارات','SHJ'],
+  ['الدوحة','doha قطر','قطر','DOH'],
+  ['البحرين','bahrain المنامة manama','البحرين','BAH'],
+  ['الكويت','kuwait','الكويت','KWI'],
+  ['مسقط','muscat عمان','عُمان','MCT'],
+  ['صلالة','salalah','عُمان','SLL'],
+  ['القاهرة','cairo مصر','مصر','CAI'],
+  ['الإسكندرية','alexandria الاسكندرية برج العرب','مصر','HBE'],
+  ['شرم الشيخ','sharm el sheikh','مصر','SSH'],
+  ['الغردقة','hurghada','مصر','HRG'],
+  ['عمّان','amman الأردن','الأردن','AMM'],
+  ['بيروت','beirut لبنان','لبنان','BEY'],
+  ['الدار البيضاء','casablanca كازابلانكا','المغرب','CMN'],
+  ['مراكش','marrakech marrakesh','المغرب','RAK'],
+  ['تونس','tunis','تونس','TUN'],
+  ['الجزائر','algiers','الجزائر','ALG'],
+  ['الخرطوم','khartoum','السودان','KRT'],
+  ['بغداد','baghdad','العراق','BGW'],
+  ['أربيل','erbil','العراق','EBL'],
+  ['إسطنبول','istanbul اسطنبول','تركيا','IST'],
+  ['طرابزون','trabzon','تركيا','TZX'],
+  ['أنطاليا','antalya انطاليا','تركيا','AYT'],
+  ['بودروم','bodrum','تركيا','BJV'],
+  ['إزمير','izmir ازمير','تركيا','ADB'],
+  ['باكو','baku','أذربيجان','GYD'],
+  ['تبليسي','tbilisi','جورجيا','TBS'],
+  ['سراييفو','sarajevo البوسنة','البوسنة','SJJ'],
+  ['لندن','london','بريطانيا','LON'],
+  ['مانشستر','manchester','بريطانيا','MAN'],
+  ['باريس','paris','فرنسا','PAR'],
+  ['نيس','nice','فرنسا','NCE'],
+  ['جنيف','geneva','سويسرا','GVA'],
+  ['زيورخ','zurich','سويسرا','ZRH'],
+  ['فيينا','vienna النمسا','النمسا','VIE'],
+  ['ميونخ','munich','ألمانيا','MUC'],
+  ['فرانكفورت','frankfurt','ألمانيا','FRA'],
+  ['ميلانو','milan','إيطاليا','MIL'],
+  ['روما','rome','إيطاليا','ROM'],
+  ['مدريد','madrid','إسبانيا','MAD'],
+  ['برشلونة','barcelona','إسبانيا','BCN'],
+  ['أمستردام','amsterdam امستردام','هولندا','AMS'],
+  ['براغ','prague','التشيك','PRG'],
+  ['كوالالمبور','kuala lumpur ماليزيا','ماليزيا','KUL'],
+  ['لنكاوي','langkawi','ماليزيا','LGK'],
+  ['بانكوك','bangkok تايلند','تايلند','BKK'],
+  ['بوكيت','phuket','تايلند','HKT'],
+  ['جاكرتا','jakarta اندونيسيا','إندونيسيا','JKT'],
+  ['بالي','bali denpasar','إندونيسيا','DPS'],
+  ['سنغافورة','singapore','سنغافورة','SIN'],
+  ['المالديف','maldives male ماليه','المالديف','MLE'],
+  ['كولومبو','colombo سريلانكا','سريلانكا','CMB'],
+  ['مومباي','mumbai bombay','الهند','BOM'],
+  ['دلهي','delhi نيودلهي','الهند','DEL'],
+  ['كراتشي','karachi','باكستان','KHI'],
+  ['لاهور','lahore','باكستان','LHE'],
+  ['إسلام آباد','islamabad اسلام اباد','باكستان','ISB'],
+  ['دكا','dhaka','بنغلاديش','DAC'],
+  ['مانيلا','manila','الفلبين','MNL'],
+  ['طوكيو','tokyo','اليابان','TYO'],
+  ['سيول','seoul','كوريا الجنوبية','SEL'],
+  ['زنجبار','zanzibar','تنزانيا','ZNZ'],
+  ['نيروبي','nairobi','كينيا','NBO'],
+  ['أديس أبابا','addis ababa','إثيوبيا','ADD'],
+  ['نيويورك','new york','أمريكا','NYC'],
+  ['واشنطن','washington','أمريكا','WAS'],
+  ['لوس أنجلوس','los angeles','أمريكا','LAX'],
+  ['تورونتو','toronto','كندا','YTO']
+];
+
+/* توحيد الكتابة العربية عشان "اسطنبول" و"إسطنبول" يطلعون نفس الشي */
+function norm(s){
+  return (s || '').toString().toLowerCase()
+    .replace(/[ً-ْـ]/g, '')      // التشكيل والتطويل
+    .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+    .replace(/[()\-–—_.,،]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function stripAl(s){ return s.replace(/^ال/, ''); }
+
+var INDEX = CITIES.map(function(c){
+  var words = [c[0]].concat(c[1].split(' ')).concat([c[1], c[3]]);
+  return { name:c[0], country:c[2], code:c[3], keys: words.map(norm).filter(Boolean) };
+});
+
+function cityByCode(code){
+  for (var i = 0; i < INDEX.length; i++) if (INDEX[i].code === code) return INDEX[i];
+  return null;
+}
+function label(city){ return city.name + ' (' + city.code + ')'; }
+
+function findCities(q){
+  var nq = norm(q);
+  if (!nq) return INDEX.slice(0, 8);
+  var nq2 = stripAl(nq), starts = [], inside = [];
+  INDEX.forEach(function(c){
+    var hitStart = false, hitIn = false;
+    c.keys.forEach(function(k){
+      var k2 = stripAl(k);
+      if (k.indexOf(nq) === 0 || k2.indexOf(nq2) === 0) hitStart = true;
+      else if (nq.length >= 2 && k.indexOf(nq) > 0) hitIn = true;
+    });
+    if (hitStart) starts.push(c); else if (hitIn) inside.push(c);
+  });
+  return starts.concat(inside).slice(0, 8);
+}
+
+/* يرجع رمز المطار من اللي كتبه المستخدم، أو null لو ما عرفناه */
+function resolveCode(input){
+  var v = input.value.trim();
+  if (!v) return '';
+  if (input.dataset.code && input.dataset.label === v) return input.dataset.code;
+  var m = v.match(/\(([A-Za-z]{3})\)\s*$/);
+  if (m) return m[1].toUpperCase();
+  if (/^[A-Za-z]{3}$/.test(v)) return v.toUpperCase();
+  var nv = norm(v), nv2 = stripAl(nv);
+  for (var i = 0; i < INDEX.length; i++){
+    if (INDEX[i].keys.some(function(k){ return k === nv || stripAl(k) === nv2; })) return INDEX[i].code;
+  }
+  var list = findCities(v);
+  return list.length === 1 ? list[0].code : null;
+}
+
+function setupAutocomplete(input, list){
+  var field = input.closest('.field'), active = -1, items = [];
+  function close(){ list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; input.removeAttribute('aria-activedescendant'); }
+  function choose(city){
+    input.value = label(city);
+    input.dataset.code = city.code;
+    input.dataset.label = input.value;
+    field.classList.remove('has-error');
+    close();
+  }
+  function render(){
+    items = findCities(input.value === input.dataset.label ? '' : input.value);
+    list.innerHTML = '';
+    if (!items.length){
+      var li = document.createElement('li');
+      li.className = 'ac-empty';
+      li.textContent = 'ما لقينا المدينة. جرّب اسم ثاني أو رمز المطار (مثل DXB)';
+      list.appendChild(li);
+    }
+    items.forEach(function(c, i){
+      var li = document.createElement('li');
+      li.id = list.id + '-' + i;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      var left = document.createElement('span');
+      var nm = document.createElement('span'); nm.className = 'ac-name'; nm.textContent = c.name;
+      var ct = document.createElement('span'); ct.className = 'ac-country'; ct.textContent = c.country;
+      left.appendChild(nm); left.appendChild(ct);
+      var cd = document.createElement('span'); cd.className = 'ac-code'; cd.textContent = c.code;
+      li.appendChild(left); li.appendChild(cd);
+      li.addEventListener('mousedown', function(e){ e.preventDefault(); choose(c); });
+      list.appendChild(li);
+    });
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    active = -1;
+  }
+  function highlight(i){
+    var lis = list.querySelectorAll('[role="option"]');
+    if (!lis.length) return;
+    active = (i + lis.length) % lis.length;
+    lis.forEach(function(li, j){ li.setAttribute('aria-selected', j === active ? 'true' : 'false'); });
+    input.setAttribute('aria-activedescendant', lis[active].id);
+    lis[active].scrollIntoView({ block:'nearest' });
+  }
+  input.addEventListener('input', function(){
+    delete input.dataset.code; delete input.dataset.label;
+    field.classList.remove('has-error');
+    render();
+  });
+  input.addEventListener('focus', function(){ input.select(); render(); });
+  input.addEventListener('blur', function(){ setTimeout(close, 120); });
+  input.addEventListener('keydown', function(e){
+    if (list.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')){ render(); }
+    if (e.key === 'ArrowDown'){ e.preventDefault(); highlight(active + 1); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); highlight(active - 1); }
+    else if (e.key === 'Enter' && !list.hidden && items.length){
+      e.preventDefault();
+      choose(items[active >= 0 ? active : 0]);
+    }
+    else if (e.key === 'Escape'){ close(); }
+  });
+  if (input.dataset.code){
+    var c = cityByCode(input.dataset.code);
+    if (c){ input.value = label(c); input.dataset.label = input.value; }
+  }
+}
+
+var originInput = document.getElementById('origin');
+var destInput = document.getElementById('destination');
+setupAutocomplete(originInput, document.getElementById('originList'));
+setupAutocomplete(destInput, document.getElementById('destinationList'));
+
+/* التواريخ: ما نسمح بتاريخ قبل اليوم، والعودة بعد الذهاب */
+var departInput = document.getElementById('departDate');
+var returnInput = document.getElementById('returnDate');
+(function(){
+  var d = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  departInput.min = today; returnInput.min = today;
+})();
+departInput.addEventListener('change', function(){
+  if (departInput.value){
+    returnInput.min = departInput.value;
+    if (returnInput.value && returnInput.value < departInput.value) returnInput.value = '';
+  }
+});
+
+/* ذهاب فقط / ذهاب وعودة */
+function isOneWay(){ return document.querySelector('input[name="tripType"]:checked').value === 'oneway'; }
+document.querySelectorAll('input[name="tripType"]').forEach(function(r){
+  r.addEventListener('change', function(){
+    var off = isOneWay();
+    returnInput.disabled = off;
+    if (off) returnInput.value = '';
+    document.getElementById('returnField').classList.toggle('is-off', off);
+  });
+});
+
 document.getElementById('searchForm').addEventListener('submit', function(e){
   e.preventDefault();
   var marker = "757621";
-  var origin = document.getElementById('origin').value.trim().toUpperCase() || 'RUH';
-  var destination = document.getElementById('destination').value.trim().toUpperCase();
-  var depart = document.getElementById('departDate').value;
-  var ret = document.getElementById('returnDate').value;
+  var origin = resolveCode(originInput);
+  var destination = resolveCode(destInput);
+  if (origin === '') origin = 'RUH';
+  var bad = false;
+  if (origin === null){ originInput.closest('.field').classList.add('has-error'); bad = true; }
+  if (destination === null){ destInput.closest('.field').classList.add('has-error'); bad = true; }
+  if (bad) return;
+  var depart = departInput.value;
+  var ret = isOneWay() ? '' : returnInput.value;
+  var adults = document.getElementById('adults').value || '1';
 
   var params = new URLSearchParams();
   params.set('marker', marker);
@@ -519,6 +899,7 @@ document.getElementById('searchForm').addEventListener('submit', function(e){
   }
   if(depart) params.set('depart_date', depart);
   if(ret) params.set('return_date', ret);
+  params.set('adults', adults);
   params.set('locale', 'ar');
 
   var url = destination
